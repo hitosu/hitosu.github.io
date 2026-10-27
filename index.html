@@ -1,14 +1,115 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <title>hitosu.github.io</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-  </head>
-  <body>
-    <ol>
-      <li><a href="./wasm-tutorial/index.html">WASM tutorial</a></li>
-    </ol>
-  </body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>hitosu</title>
+<meta name="description" content="hitosu (Vasily Kazantsev): projects.">
+<link rel="canonical" href="https://hitosu.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hitosu.github.io/">
+<meta property="og:title" content="hitosu">
+<meta property="og:description" content="Projects by hitosu (Vasily Kazantsev): PT/FM, a tracker firmware for the M-VAVE FM-1.">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/100527?v=4&amp;s=400">
+<style>
+/* Studio night, as PT/FM's landing: the name large and wide in the dark, the projects as lit entries below.
+   Fonts: Archivo (SIL OFL 1.1, fonts/Archivo-LICENSE.txt); PTFM Pixel, made from Terminus (SIL OFL 1.1,
+   fonts/Terminus-LICENSE.txt). */
+@font-face { font-family: "Archivo"; src: url(fonts/Archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "PTFM Pixel"; src: url(fonts/ptfm-pixel.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: "PTFM Pixel Prop"; src: url(fonts/ptfm-pixel-prop.woff2) format("woff2"); font-display: block; }
+:root {
+    color-scheme: dark;
+    --ground: #0a0b0d; --raised: #111317; --line: #22252b; --ink: #ecebe6; --dim: #959ba6; --led: #5dff7a;
+    --lred: #ff7d73; --lcyan: #83eaee; --yellow: #f6e273; --lgreen: #83ea83; --lmagenta: #ee85ee;
+    --wide: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --pixel: "PTFM Pixel Prop", "PTFM Pixel", ui-monospace, monospace;
+    --gutter: max(16px, env(safe-area-inset-left, 0px)); --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+}
+* { box-sizing: border-box; }
+html { background: var(--ground); }
+body { margin: 0; color: var(--ink); font: 400 17px/1.6 var(--wide); -webkit-font-smoothing: antialiased; min-height: 100vh;
+    background: radial-gradient(1200px 700px at 78% -10%, #171a20 0, transparent 60%), var(--ground); }
+a { color: inherit; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter-r); }
+.pix { font-family: var(--pixel); font-size: 16px; line-height: 1; text-transform: uppercase; }
+:focus-visible { outline: 2px solid var(--led); outline-offset: 3px; }
+
+.top { display: flex; justify-content: flex-end; align-items: center; gap: 18px; padding-block: 20px; }
+.top > a { color: var(--dim); text-decoration: none; font-size: 14px; }
+.top > a:hover { color: var(--ink); }
+/* Support: a quiet pill, a small card on tap (its options one list: another is one more <li>) */
+.support { position: relative; }
+.support summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 10px;
+    border: 1px solid var(--line); border-radius: 999px; color: var(--dim); font: 500 13px/1 var(--wide); }
+.support summary::-webkit-details-marker { display: none; }
+.support summary:hover, .support[open] summary { color: var(--ink); border-color: #3a3e46; }
+.support svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; }
+.support[open] svg { fill: var(--lred); stroke: var(--lred); }
+.support .card { position: absolute; right: 0; top: calc(100% + 10px); z-index: 5; width: min(280px, calc(100vw - 32px)); padding: 16px; background: var(--raised);
+    border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 18px 40px rgba(0,0,0,.5); font-size: 14px; line-height: 1.45; color: var(--dim); }
+.support .card p { margin: 0 0 12px; }
+.support .card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.support .card a { display: flex; justify-content: space-between; padding: 10px 12px; border-radius: 7px; background: #181b20; color: var(--ink); text-decoration: none; font-weight: 600; }
+.support .card a:hover { background: #1f232a; }
+
+.me { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; padding-block: 70px 80px; }
+.me img { width: 128px; height: 128px; border-radius: 50%; display: block; box-shadow: 0 0 0 1px var(--line), 0 0 0 7px var(--ground), 0 0 0 8px #2b2f36; }
+.me h1 { margin: 0; font: 900 clamp(64px, 12vw, 148px)/.9 var(--wide); font-stretch: 125%; letter-spacing: -.03em; }
+.me p { margin: 12px 0 0; color: var(--dim); }
+@media (max-width: 600px) { .me { grid-template-columns: 1fr; gap: 22px; padding-block: 36px 56px; } .me img { width: 96px; height: 96px; } }
+
+.label { color: var(--dim); display: block; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.projects { list-style: none; margin: 0; padding: 0; }
+.proj { display: grid; grid-template-columns: 280px 1fr auto; gap: 28px; align-items: center; padding-block: 22px; border-bottom: 1px solid var(--line); text-decoration: none; }
+.proj img { width: 100%; height: auto; display: block; border-radius: 8px; background: #000; }
+.proj .logo { font-family: "PTFM Pixel", monospace; font-size: 48px; line-height: 1; }
+.logo .p { color: var(--lred); } .logo .t { color: var(--lcyan); } .logo .s { color: var(--yellow); } .logo .f { color: var(--lgreen); } .logo .m { color: var(--lmagenta); }
+.proj .sub { display: block; margin-top: 10px; font: 650 13px/1.2 var(--wide); font-stretch: 125%; letter-spacing: .2em; text-transform: uppercase; }
+.proj .what { display: block; margin-top: 8px; color: #bfc2c8; font-size: 16px; }
+.proj .go { font-size: 28px; color: var(--dim); transition: transform .2s, color .2s; }
+.proj:hover .go, .proj:focus-visible .go { color: var(--led); transform: translateX(4px); }
+@media (max-width: 700px) { .proj { grid-template-columns: 1fr; gap: 16px; } .proj .go { display: none; } }
+footer { padding-block: 60px 40px; color: var(--dim); font-size: 14px; }
+footer a { color: var(--ink); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="https://github.com/hitosu">GitHub</a>
+    <details class="support" id="support">
+      <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Support</summary>
+      <div class="card">
+        <p>If you'd like to support my work:</p>
+        <ul><li><a href="https://github.com/sponsors/hitosu">GitHub Sponsors <span aria-hidden="true">&rarr;</span></a></li></ul>
+      </div>
+    </details>
+  </div>
+  <header class="me">
+    <img src="https://avatars.githubusercontent.com/u/100527?v=4&amp;s=256" width="128" height="128" alt="hitosu's profile picture">
+    <div><h1>hitosu</h1><p>Vasily Kazantsev</p></div>
+  </header>
+  <span class="label pix">Projects</span>
+  <ul class="projects">
+    <li><a class="proj" href="/ptfm/">
+      <img src="img/ptfm.webp" width="1200" height="788" alt="">
+      <span><span class="logo" aria-label="PT/FM"><span class="p">P</span><span class="t">T</span><span class="s">/</span><span class="f">F</span><span class="m">M</span></span>
+        <span class="sub">Pocket Tracker / Fusion Machine</span>
+        <span class="what">A tracker firmware for the M-VAVE FM-1: songs, loops, DJ and six kinds of instrument on the device.</span></span>
+      <span class="go" aria-hidden="true">&rarr;</span>
+    </a></li>
+  </ul>
+  <footer><a href="https://github.com/hitosu">github.com/hitosu</a></footer>
+</div>
+<script>
+/* Support's card closes on a click elsewhere or Escape */
+(() => {
+    const s = document.getElementById("support");
+    document.addEventListener("click", e => { if (s.open && !s.contains(e.target)) s.open = false; });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && s.open) { s.open = false; s.querySelector("summary").focus(); } });
+})();
+</script>
+</body>
 </html>
