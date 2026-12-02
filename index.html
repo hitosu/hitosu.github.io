@@ -9,15 +9,16 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hitosu.github.io/">
 <meta property="og:title" content="hitosu">
-<meta property="og:description" content="Projects by hitosu (Vasily Kazantsev): PT/FM, a tracker firmware for the M-VAVE FM-1.">
+<meta property="og:description" content="Projects by hitosu (Vasily Kazantsev): PT/FM, a tracker firmware, and ZX/FM, a ZX Spectrum firmware, for the M-VAVE FM-1.">
 <meta property="og:image" content="https://avatars.githubusercontent.com/u/100527?v=4&amp;s=400">
 <style>
 /* Studio night, as PT/FM's landing: the name large and wide in the dark, the projects as lit entries below.
    Fonts: Archivo (SIL OFL 1.1, fonts/Archivo-LICENSE.txt); PTFM Pixel, made from Terminus (SIL OFL 1.1,
-   fonts/Terminus-LICENSE.txt). */
+   fonts/Terminus-LICENSE.txt); ZXFM Pixel, ZX/FM's own font (GPL-3.0-only, fonts/ZXFM-Pixel-LICENSE.txt). */
 @font-face { font-family: "Archivo"; src: url(fonts/Archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 @font-face { font-family: "PTFM Pixel"; src: url(fonts/ptfm-pixel.woff2) format("woff2"); font-display: block; }
 @font-face { font-family: "PTFM Pixel Prop"; src: url(fonts/ptfm-pixel-prop.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: "ZXFM Pixel"; src: url(fonts/zxfm-pixel.woff2) format("woff2"); font-display: block; }
 :root {
     color-scheme: dark;
     --ground: #0a0b0d; --raised: #111317; --line: #22252b; --ink: #ecebe6; --dim: #959ba6; --led: #5dff7a;
@@ -64,6 +65,8 @@ a { color: inherit; }
 .proj { display: grid; grid-template-columns: 280px 1fr auto; gap: 28px; align-items: center; padding-block: 22px; border-bottom: 1px solid var(--line); text-decoration: none; }
 .proj img { width: 100%; height: auto; display: block; border-radius: 8px; background: #000; }
 .proj .logo { font-family: "PTFM Pixel", monospace; font-size: 48px; line-height: 1; }
+.proj .logo.zx { font-family: "ZXFM Pixel", monospace; }
+.logo .zr { color: #ff5f5f; } .logo .zy { color: #ffff5f; } .logo .zg { color: #5fff5f; } .logo .zc { color: #5fffff; } .logo .zw { color: #ffffff; }
 .logo .p { color: var(--lred); } .logo .t { color: var(--lcyan); } .logo .s { color: var(--yellow); } .logo .f { color: var(--lgreen); } .logo .m { color: var(--lmagenta); }
 .proj .sub { display: block; margin-top: 10px; font: 650 13px/1.2 var(--wide); font-stretch: 125%; letter-spacing: .2em; text-transform: uppercase; }
 .proj .what { display: block; margin-top: 8px; color: #bfc2c8; font-size: 16px; }
@@ -98,6 +101,13 @@ footer a:hover { text-decoration: underline; }
       <span><span class="logo" aria-label="PT/FM"><span class="p">P</span><span class="t">T</span><span class="s">/</span><span class="f">F</span><span class="m">M</span></span>
         <span class="sub">Pocket Tracker / Fusion Machine</span>
         <span class="what">A tracker firmware for the M-VAVE FM-1: songs, loops, DJ and six kinds of instrument on the device.</span></span>
+      <span class="go" aria-hidden="true">&rarr;</span>
+    </a></li>
+    <li><a class="proj" href="/zxfm/">
+      <img src="img/zxfm.webp" width="1200" height="788" alt="" loading="lazy">
+      <span><span class="logo zx" aria-label="ZX/FM"><span class="zr">Z</span><span class="zy">X</span><span class="zg">/</span><span class="zc">F</span><span class="zw">M</span></span>
+        <span class="sub">A ZX Spectrum for the FM-1</span>
+        <span class="what">A ZX Spectrum firmware for the M-VAVE FM-1: seven machines, the AY, tapes and disks, and a ROM of its own.</span></span>
       <span class="go" aria-hidden="true">&rarr;</span>
     </a></li>
   </ul>
